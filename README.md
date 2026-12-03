@@ -58,13 +58,16 @@ provider "zesty" {
 The AWS identity running Terraform must have `secretsmanager:GetSecretValue`
 permission. Do not hardcode or commit the token to version control.
 
-## Product Blocks
+## Zesty Platform Modules
 
-Product blocks are presence-based:
+Each Zesty Platform module has its own input in the module block:
 
-- omit a product block to disable that product
-- pass an empty block, such as `cm = {}` or `kompass = {}`, to enable it with defaults
-- `enabled = false` is still accepted for backward compatibility
+- Add `cm = {}` to enable Commitment Optimization.
+- Add `kompass = {}` to enable Compute Optimization.
+- To leave one disabled, omit its input.
+
+`cm.enabled` and `kompass.enabled` remain supported for backward compatibility.
+For new configurations, add or omit the input.
 
 Example:
 
@@ -80,7 +83,7 @@ module "zesty_account" {
 }
 ```
 
-No product blocks means base read-only onboarding.
+Omit both inputs for base read-only onboarding.
 
 ## Account Types
 
